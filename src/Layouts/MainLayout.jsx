@@ -1,7 +1,9 @@
+import { lazy } from "react";
 import { Outlet } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "@/components/Footer";
-import Connect from "@/pages/Connect"; // 1. Import the Connect component
+
+const Connect = lazy(() => import("@/pages/Connect"));
 
 const MainLayout = () => {
   return (
