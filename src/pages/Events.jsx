@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 
 const springConfig = { type: "spring", stiffness: 100, damping: 15 };
 
@@ -10,14 +10,14 @@ const Events = () => {
 
       {/* Header Section */}
       <div className="flex flex-col border-b border-[#448AFF]/20 pb-12 mb-20">
-        <motion.h1
+        <Motion.h1
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={springConfig}
           className="text-6xl md:text-9xl font-black uppercase tracking-tighter"
         >
           Events<span className="text-[#64FFDA]">.</span>
-        </motion.h1>
+        </Motion.h1>
       </div>
 
       {/* Main Content */}
@@ -31,14 +31,14 @@ const Events = () => {
           <div className="relative pt-10">
             {/* Subtle Scanning Line */}
             <div className="absolute top-0 left-0 w-full h-[1px] bg-neutral-800">
-              <motion.div
+              <Motion.div
                 animate={{ x: ["-100%", "100%"] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
                 className="w-1/3 h-full bg-gradient-to-r from-transparent via-[#64FFDA]/40 to-transparent"
               />
             </div>
 
-            <motion.div
+            <Motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3 }}
@@ -54,7 +54,7 @@ const Events = () => {
                   Check back for new session updates
                 </p>
               </div>
-            </motion.div>
+            </Motion.div>
           </div>
         )}
       </main>

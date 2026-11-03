@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { motion, useScroll, useMotionValueEvent } from "framer-motion";
+import { motion as Motion, useScroll, useMotionValueEvent } from "framer-motion";
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -72,7 +72,7 @@ const Navbar = () => {
   };
 
   return (
-    <motion.header
+    <Motion.header
       variants={{
         visible: { y: 0 },
         hidden: { y: "-100%" },
@@ -130,7 +130,7 @@ const Navbar = () => {
           </Sheet>
         </div>
       </div>
-    </motion.header>
+    </Motion.header>
   );
 };
 

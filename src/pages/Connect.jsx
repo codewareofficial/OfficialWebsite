@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import { Mail, Linkedin, Instagram, Github } from "lucide-react"; // Added Github
 
 const Connect = () => {
@@ -35,7 +35,7 @@ const Connect = () => {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[1px] bg-gradient-to-r from-transparent via-[#448AFF]/50 to-transparent" />
 
       <div className="max-w-4xl mx-auto px-6 text-center">
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -48,12 +48,12 @@ const Connect = () => {
             Have a question, want to collaborate, or just want to say hi?
             Follow us on our socials or drop us an email!
           </p>
-        </motion.div>
+        </Motion.div>
 
         {/* Social Icons Grid */}
         <div className="flex flex-wrap justify-center gap-6">
           {socials.map((social, index) => (
-            <motion.a
+            <Motion.a
               key={social.name}
               href={social.link}
               target="_blank"
@@ -73,7 +73,7 @@ const Connect = () => {
                   {social.icon}
                 </span>
               </div>
-            </motion.a>
+            </Motion.a>
           ))}
         </div>
       </div>

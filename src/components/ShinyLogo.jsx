@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 
 const ShinyLogo = ({ src, alt, width = 80, height = 80 }) => {
   return (
@@ -14,7 +14,7 @@ const ShinyLogo = ({ src, alt, width = 80, height = 80 }) => {
       />
 
       {/* The shine overlay */}
-      <motion.div
+      <Motion.div
         className="absolute top-0 left-0 w-full h-full pointer-events-none"
         style={{
           background:

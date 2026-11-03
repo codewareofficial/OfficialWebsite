@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Trophy, Users, Layers, Zap } from "lucide-react";
 
@@ -30,16 +30,19 @@ const FloatingBrandIcon = ({ brand }) => {
   const [glow, setGlow] = useState(false);
   const iconUrl = `https://cdn.simpleicons.org/${brand.slug}`;
 
-  const pos = useRef({
-    x: Math.random() * 80 + 10,
-    y: Math.random() * 80 + 10,
-    vx: (Math.random() * 0.7 + 0.5) * (Math.random() > 0.5 ? 1 : -1),
-    vy: (Math.random() * 0.7 + 0.5) * (Math.random() > 0.5 ? 1 : -1),
-  });
+  const pos = useRef({ x: 0, y: 0, vx: 0, vy: 0 });
 
   useEffect(() => {
     const el = ref.current;
     const parent = el.parentElement;
+    if (!el || !parent) return undefined;
+
+    const initialX = Math.random() * 80 + 10;
+    const initialY = Math.random() * 80 + 10;
+    const velocityX = (Math.random() * 0.7 + 0.5) * (Math.random() > 0.5 ? 1 : -1);
+    const velocityY = (Math.random() * 0.7 + 0.5) * (Math.random() > 0.5 ? 1 : -1);
+    pos.current = { x: initialX, y: initialY, vx: velocityX, vy: velocityY };
+
     let raf;
     const animate = () => {
       const p = pos.current;
@@ -124,7 +127,7 @@ const AboutSection = () => {
 
       {/* WATERMARK */}
       <div className="absolute top-10 right-[-5%] md:right-[10%] pointer-events-none select-none z-0 opacity-[0.08]">
-        <motion.img
+        <Motion.img
           src="/images/logo.png"
           alt="Club Logo"
           className="w-[35vw] h-auto object-contain"
@@ -136,7 +139,7 @@ const AboutSection = () => {
       <div className="max-w-7xl mx-auto relative z-10">
         {/* HEADER */}
         <div className="mb-24">
-          <motion.div
+          <Motion.div
             initial={{ width: 0 }}
             whileInView={{ width: "80px" }}
             viewport={{ once: true }}
@@ -154,7 +157,7 @@ const AboutSection = () => {
         {/* CARDS GRID */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/5 border border-white/5">
           {cards.map((card, i) => (
-            <motion.div
+            <Motion.div
               key={i}
               whileHover={{ backgroundColor: "rgba(100, 255, 218, 0.02)" }}
               className="group relative bg-[#080808] p-10 md:p-14 overflow-hidden transition-all duration-500"
@@ -204,7 +207,7 @@ const AboutSection = () => {
               <div className="absolute inset-0 opacity-[0.02] group-hover:opacity-[0.05] transition-opacity pointer-events-none"
                 style={{ backgroundImage: 'radial-gradient(#64FFDA 0.5px, transparent 0.5px)', backgroundSize: '24px 24px' }}
               />
-            </motion.div>
+            </Motion.div>
           ))}
         </div>
       </div>

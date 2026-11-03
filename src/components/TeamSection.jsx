@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { Linkedin } from "lucide-react";
 
@@ -38,17 +38,17 @@ const AnimatedItem = ({ children, isTopRow = false }) => {
   return (
     <div ref={ref} className="relative w-full max-w-sm flex justify-center">
       {/* LOGO LAYER */}
-      <motion.div
+      <Motion.div
         initial={{ opacity: 1 }}
         animate={inView ? { opacity: 0, scale: 0.9 } : { opacity: 1, scale: 1 }}
         transition={{ duration: 0.6, ease: "easeInOut", delay: isTopRow ? 0.4 : 0.1 }}
         className="absolute inset-0 z-50 flex items-center justify-center pointer-events-none"
       >
         <img src="/images/logo.png" alt="Logo" className="w-32 h-32 object-contain" />
-      </motion.div>
+      </Motion.div>
 
       {/* CONTENT LAYER */}
-      <motion.div
+      <Motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{
@@ -60,20 +60,20 @@ const AnimatedItem = ({ children, isTopRow = false }) => {
         className="w-full h-full flex justify-center"
       >
         {children}
-      </motion.div>
+      </Motion.div>
     </div>
   );
 };
 
+const LinkedInButton = ({ link }) => (
+  <a href={link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[#29B6F6] hover:text-[#64FFDA] transition-colors">
+    <Linkedin size={16} />
+    <span className="text-xs font-medium">Connect</span>
+  </a>
+);
+
 // --- 3. MAIN TEAM SECTION ---
 const TeamSection = ({ title, faculty, visionary, president, coreTeam = [], semiCoreTeam = [] }) => {
-  const LinkedInButton = ({ link }) => (
-    <a href={link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-[#29B6F6] hover:text-[#64FFDA] transition-colors">
-      <Linkedin size={16} />
-      <span className="text-xs font-medium">Connect</span>
-    </a>
-  );
-
   return (
     <section className="py-24 bg-neutral-950">
       <div className="max-w-7xl mx-auto px-6">

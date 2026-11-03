@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion as Motion, AnimatePresence } from "framer-motion";
 import { X, Loader2, ArrowUpRight } from "lucide-react";
 
 const Join = () => {
@@ -38,32 +38,32 @@ const Join = () => {
           <div className="space-y-1 mb-10">
             <div className="flex overflow-hidden">
               {titleJoin.map((char, i) => (
-                <motion.span key={i} custom={i} initial="hidden" animate="visible" variants={letterVariants}
+                <Motion.span key={i} custom={i} initial="hidden" animate="visible" variants={letterVariants}
                   className="text-6xl md:text-8xl font-black tracking-tighter uppercase leading-tight"
-                >{char}</motion.span>
+                >{char}</Motion.span>
               ))}
             </div>
             <div className="flex overflow-hidden">
               {titleCodeware.map((char, i) => (
-                <motion.span key={i} custom={i + 4} initial="hidden" animate="visible" variants={letterVariants}
+                <Motion.span key={i} custom={i + 4} initial="hidden" animate="visible" variants={letterVariants}
                   className="text-6xl md:text-8xl font-black tracking-tighter uppercase text-[#64FFDA] leading-tight"
-                >{char}</motion.span>
+                >{char}</Motion.span>
               ))}
             </div>
           </div>
 
           {/* SUBTEXT */}
-          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1, duration: 0.8 }} className="space-y-8">
+          <Motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1, duration: 0.8 }} className="space-y-8">
             <h2 className="text-2xl md:text-4xl font-bold tracking-tight">
               Architect the <span className="text-neutral-500 font-light italic">Invisible.</span>
             </h2>
             <p className="text-neutral-400 text-base md:text-lg leading-relaxed max-w-sm border-l border-neutral-800 pl-6 font-light">
               We are a collective of <span className="text-white font-medium italic underline decoration-[#64FFDA]/50 underline-offset-4">relentless builders</span> pushing the limits of the digital fabric.
             </p>
-          </motion.div>
+          </Motion.div>
 
           {/* REGISTER BUTTON */}
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4 }} className="pt-12">
+          <Motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.4 }} className="pt-12">
             <button
               onClick={() => { setIsFormOpen(true); setIsFormLoading(true); }}
               className="group relative flex items-center justify-between w-64 h-16 bg-white overflow-hidden transition-all duration-300 active:scale-95"
@@ -75,10 +75,10 @@ const Join = () => {
               </div>
               <div className="absolute left-0 top-0 h-full w-1 bg-[#64FFDA] group-hover:bg-black transition-colors" />
             </button>
-          </motion.div>
+          </Motion.div>
 
           {/* THE VIBE LINE */}
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 2 }}
@@ -88,13 +88,13 @@ const Join = () => {
             <span className="text-[10px] font-mono tracking-[0.4em] text-neutral-600 uppercase">
               © 2026 CODEWARE // IN CODE WE TRUST
             </span>
-          </motion.div>
+          </Motion.div>
 
         </div>
       </div>
 
       {/* RIGHT SIDE: FULL COLOR IMAGE */}
-      <motion.div
+      <Motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.5, delay: 0.8, ease: "easeOut" }}
@@ -106,14 +106,14 @@ const Join = () => {
           className="w-full h-full object-cover object-[center_35%]"
         />
         <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-black to-transparent md:hidden" />
-      </motion.div>
+      </Motion.div>
 
       {/* MODAL */}
       <AnimatePresence>
         {isFormOpen && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-center justify-center p-2 md:p-6 bg-black/95 backdrop-blur-2xl">
+          <Motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-center justify-center p-2 md:p-6 bg-black/95 backdrop-blur-2xl">
             <div className="absolute inset-0" onClick={() => setIsFormOpen(false)} />
-            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="relative w-full max-w-6xl h-[90vh] bg-neutral-950 rounded-[3rem] p-[2px] overflow-hidden">
+            <Motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="relative w-full max-w-6xl h-[90vh] bg-neutral-950 rounded-[3rem] p-[2px] overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-r from-[#29B6F6] via-[#64FFDA] to-[#448AFF] animate-[spin_8s_linear_infinity]" />
               <div className="relative w-full h-full bg-neutral-950 rounded-[3rem] overflow-hidden flex flex-col">
                 <div className="p-5 flex justify-between items-center bg-black/50 border-b border-white/5">
@@ -125,8 +125,8 @@ const Join = () => {
                    <iframe src={googleFormUrl} onLoad={() => setIsFormLoading(false)} className="w-full h-full border-none">Loading…</iframe>
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
+            </Motion.div>
+          </Motion.div>
         )}
       </AnimatePresence>
     </section>
