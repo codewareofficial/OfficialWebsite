@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { motion as Motion, AnimatePresence } from "framer-motion";
-import { X, Loader2, ArrowUpRight } from "lucide-react";
+import X from "lucide-react/dist/esm/icons/x.js";
+import Loader2 from "lucide-react/dist/esm/icons/loader-2.js";
+import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.js";
 
 const Join = () => {
   const [isFormOpen, setIsFormOpen] = useState(false);

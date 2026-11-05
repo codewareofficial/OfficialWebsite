@@ -1,6 +1,10 @@
 import { motion as Motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Trophy, Users, Layers, Zap } from "lucide-react";
+import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.js";
+import Trophy from "lucide-react/dist/esm/icons/trophy.js";
+import Users from "lucide-react/dist/esm/icons/users.js";
+import Layers from "lucide-react/dist/esm/icons/layers.js";
+import Zap from "lucide-react/dist/esm/icons/zap.js";
 
 /* ---------------- 1. CLEAN BRAND CONFIG (Untouched) ---------------- */
 const brands = [

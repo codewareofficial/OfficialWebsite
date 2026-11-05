@@ -1,5 +1,8 @@
 import { motion as Motion } from "framer-motion";
-import { Mail, Linkedin, Instagram, Github } from "lucide-react"; // Added Github
+import Mail from "lucide-react/dist/esm/icons/mail.js";
+import Linkedin from "lucide-react/dist/esm/icons/linkedin.js";
+import Instagram from "lucide-react/dist/esm/icons/instagram.js";
+import Github from "lucide-react/dist/esm/icons/github.js";
 
 const Connect = () => {
   const socials = [

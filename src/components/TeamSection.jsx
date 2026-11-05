@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { motion as Motion } from "framer-motion";
-import { Linkedin } from "lucide-react";
+import Linkedin from "lucide-react/dist/esm/icons/linkedin.js";
 
 // --- 1. PREMIUM GLOW CARD ---
 const GlowCard = ({ children, className = "", glowColor = "from-[#29B6F6] via-[#64FFDA] to-[#448AFF]", borderColor = "border-[#448AFF]/50" }) => {

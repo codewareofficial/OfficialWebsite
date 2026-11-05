@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu } from "lucide-react";
+import Menu from "lucide-react/dist/esm/icons/menu.js";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { motion as Motion, useScroll, useMotionValueEvent } from "framer-motion";
 
