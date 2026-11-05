@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { motion as Motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
 import { Linkedin } from "lucide-react";
 
 // --- 1. PREMIUM GLOW CARD ---
@@ -19,6 +18,8 @@ const GlowCard = ({ children, className = "", glowColor = "from-[#29B6F6] via-[#
 // --- 2. THE DYNAMIC REVEAL WRAPPER ---
 const AnimatedItem = ({ children, isTopRow = false }) => {
   const [isMobile, setIsMobile] = useState(false);
+  const [inView, setInView] = useState(false);
+  const ref = useRef(null);
 
   // Detect screen size for responsive threshold
   useEffect(() => {
@@ -28,12 +29,21 @@ const AnimatedItem = ({ children, isTopRow = false }) => {
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    // Desktop: 0.7 (wait to see logo) | Mobile: 0.4 (reveal sooner for short screens)
-    threshold: isTopRow ? 0 : (isMobile ? 0.4 : 0.7),
-    rootMargin: "0px"
-  });
+  useEffect(() => {
+    if (!ref.current) return;
+    const threshold = isTopRow ? 0 : (isMobile ? 0.4 : 0.7);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold }
+    );
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [isTopRow, isMobile]);
 
   return (
     <div ref={ref} className="relative w-full max-w-sm flex justify-center">
