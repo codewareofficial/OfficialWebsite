@@ -42,7 +42,7 @@ const Navbar = () => {
     { name: "Events", path: "/events" },
     { name: "Team", path: "/team" },
     { name: "Join", path: "/join" },
-    { name: "Get in Touch", path: "/#connect" },
+    { name: "Connect", path: "/#connect" },
   ];
 
   const handleNavClick = (path) => {

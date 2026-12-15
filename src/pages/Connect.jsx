@@ -45,10 +45,11 @@ const Connect = () => {
           transition={{ duration: 0.6 }}
         >
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-            Get in <span className="text-[#29B6F6]">Touch</span>
+            Let's <span className="text-[#29B6F6]">Connect</span>
           </h2>
           <p className="text-neutral-400 text-lg mb-12 max-w-2xl mx-auto">
-            Have a question, an idea, or want to build with Codeware? Reach out through one of our official channels.
+            Have a question, want to collaborate, or just want to say hi?
+            Follow us on our socials or drop us an email!
           </p>
         </Motion.div>
 
@@ -60,7 +61,6 @@ const Connect = () => {
               href={social.link}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={social.name === "Email" ? "Email Codeware" : `Codeware on ${social.name}`}
               initial={{ opacity: 0, scale: 0.5 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
