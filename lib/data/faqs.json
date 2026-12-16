@@ -1,0 +1,17 @@
+[
+  {
+    "id": "faq-1",
+    "question": "What is Codeware Coding Club?",
+    "answer": "Codeware is a student-driven coding community at Yeshwantrao Chavan College of Engineering, focused on technical learning, collaboration, innovation, and building meaningful projects."
+  },
+  {
+    "id": "faq-2",
+    "question": "What can I explore with Codeware?",
+    "answer": "Codeware brings together technical areas including web development, blockchain, machine learning, data structures and algorithms, and cybersecurity."
+  },
+  {
+    "id": "faq-3",
+    "question": "What events can I look forward to?",
+    "answer": "Stay tuned for workshops, coding competitions, hackathons, and technical sessions organized by Codeware Coding Club."
+  }
+]
