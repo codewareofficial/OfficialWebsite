@@ -1,16 +1,42 @@
-# React + Vite
+# Codeware Coding Club — YCCE Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The Codeware Coding Club website is built with Next.js App Router, React, TypeScript, Tailwind CSS, GSAP, and Lenis. The site keeps the supplied dark visual style and uses the official Codeware logo in public/images/codeware-logo.png.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+    npm ci
+    npm run dev
 
-## React Compiler
+Open http://localhost:3000.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Routes
 
-## Expanding the ESLint configuration
+- / — Home
+- /#about — About section on the home page
+- /team — Technical teams and member profiles
+- /events — Upcoming events
+- /blog — Blog and reusable article routes
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Update content
+
+- Club name, college name, tagline, description, and logo path: lib/constants.ts
+- Official social accounts: lib/data/socials.ts
+- Team categories, descriptions, confirmed leads, and members: lib/data/teams.ts
+- Events: lib/data/events.ts
+- Blog posts: lib/data/blogs.ts
+
+The teams, events, and blog files are the single sources of truth for their pages. They currently contain no member profiles, events, or posts. Add only confirmed information. Put future photos in public/images/ and use their local paths in the data files.
+
+Set NEXT_PUBLIC_SITE_URL to the deployed site origin before building for deployment. The sitemap and robots metadata use this value; without it the sitemap is intentionally empty rather than listing a made-up domain.
+
+## Checks
+
+    npm run lint
+    npm run typecheck
+    npm run build
+
+There is no automated test script in the supplied package.
+
+## Reuse note
+
+No LICENSE file was included in the supplied source archive, so the original source reuse terms could not be verified from that copy. Preserve any required attribution and confirm the applicable reuse permissions before distributing the site.
